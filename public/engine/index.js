@@ -1,78 +1,30 @@
-async function initializeLogin() {
-    var email = document.getElementById('emailLogin').value
-    var senha = document.getElementById('senhaLogin').value
-    try {
-        const response = await fetch('./engine/users.json')
-        const users = await response.json()
-        const userValided = users.find(u =>
-            u.email === email
-            &&
-            u.senha === senha)
-
-        if (userValided) {
-            localStorage.setItem("usuarioAtual", JSON.stringify(userValided))
-            setTimeout(() => {
-                window.location.href = './dashboard.html'
-            }, 5000)
-        } else {
-            alert('Erro ao processar, Dados não podem ser conferidos, neste estabelecimento.')
-        }
-    } catch (e) {
-        console.error(error)
-    }
-}
-
-async function storageUsersInfo() {
-    const userLoged = JSON.parse(localStorage.getItem('usuarioAtual'))
-    console.log(userLoged.extrato)
-
-    if (userLoged.photoUrl != "") {
-        document.getElementById("login-img").innerHTML = `<img src="${userLoged.photoUrl}" class="img-fluid rounded-start" alt="${userLoged.email}" width="100%">`
-    } else {
-        document.getElementById("login-img").innerHTML = `<img src="./assets/logo_claro.png" class="img-fluid rounded-start" alt="..." width="100%">`
-    }
-    let coin = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-coin" viewBox="0 0 16 16">
-    <path d="M5.5 9.511c.076.954.83 1.697 2.182 1.785V12h.6v-.709c1.4-.098 2.218-.846 2.218-1.932 0-.987-.626-1.496-1.745-1.76l-.473-.112V5.57c.6.068.982.396 1.074.85h1.052c-.076-.919-.864-1.638-2.126-1.716V4h-.6v.719c-1.195.117-2.01.836-2.01 1.853 0 .9.606 1.472 1.613 1.707l.397.098v2.034c-.615-.093-1.022-.43-1.114-.9zm2.177-2.166c-.59-.137-.91-.416-.91-.836 0-.47.345-.822.915-.925v1.76h-.005zm.692 1.193c.717.166 1.048.435 1.048.91 0 .542-.412.914-1.135.982V8.518z"/>
-    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-    <path d="M8 13.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11m0 .5A6 6 0 1 0 8 2a6 6 0 0 0 0 12"/>
-    </svg>
-    `
-    let money = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cash-coin" viewBox="0 0 16 16">
-    <path fill-rule="evenodd" d="M11 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8m5-4a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/>
-    <path d="M9.438 11.944c.047.596.518 1.06 1.363 1.116v.44h.375v-.443c.875-.061 1.386-.529 1.386-1.207 0-.618-.39-.936-1.09-1.1l-.296-.07v-1.2c.376.043.614.248.671.532h.658c-.047-.575-.54-1.024-1.329-1.073V8.5h-.375v.45c-.747.073-1.255.522-1.255 1.158 0 .562.378.92 1.007 1.066l.248.061v1.272c-.384-.058-.639-.27-.696-.563h-.668zm1.36-1.354c-.369-.085-.569-.26-.569-.522 0-.294.216-.514.572-.578v1.1zm.432.746c.449.104.655.272.655.569 0 .339-.257.571-.709.614v-1.195z"/>
-    <path d="M1 0a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4.083q.088-.517.258-1H3a2 2 0 0 0-2-2V3a2 2 0 0 0 2-2h10a2 2 0 0 0 2 2v3.528c.38.34.717.728 1 1.154V1a1 1 0 0 0-1-1z"/>
-    <path d="M9.998 5.083 10 5a2 2 0 1 0-3.132 1.65 6 6 0 0 1 3.13-1.567"/>
-    </svg>
-    `
-    let extrato = `<ol class="list-group list-group-numbered">`
-    document.getElementById("login-name").innerText = userLoged.name
-    document.getElementById("login-email").innerText = userLoged.email
-    document.getElementById("login-date").innerText = new Date().toLocaleDateString('pt-BR')
-    for (let i = 0; i < userLoged.extrato.length; i++) {
-    extrato += `<li class="list-group-item d-flex justify-content-between align-items-start">
-            <div class="ms-2 me-auto">
-            <div class="fw-bold">${userLoged.extrato[i].valor < 0 ? money : coin} |${userLoged.extrato[i].descricao}</div>
-            [${userLoged.extrato[i].data}]
-            </div>
-            <span class="badge text-bg-primary rounded-pill">${userLoged.extrato[i].valor}</span>
-        </li>`
-    }
-    extrato += `</ol>`
-    
-    let pontos = `
-    <div class="badge text-bg-success text-wrap" style="width: 10rem;" style="margin-right: 10px;">
-    Pontos: ${userLoged.pontos}
-    </div>
-    `
-    let saldo = `
-    <div class="badge text-bg-info text-wrap" style="width: 10rem;" style="margin-right: 10px;">
-    Saldo: ${userLoged.saldo}
-    </div>
-    `
-    
-    document.getElementById("login-extrato").innerHTML = extrato
-    document.getElementById("login-menu").innerHTML = extrato
-    document.getElementById("conta").innerHTML = pontos + saldo
-}
+// Dados de demonstração, armazenados apenas no navegador.
+const get = id => document.getElementById(id);
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+const money = n => n.toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+const number = n => n.toLocaleString('pt-BR');
+let products = [], users = [], cart = read('rpCartV2', {});
+let current = read('rpSessionV2', null);
+let ready = false;
+function message(id, value, error=false) { const el=get(id); if(el){el.textContent=value;el.classList.toggle('text-danger',error);el.classList.toggle('text-success',!error);} }
+function persist(){ save('rpUsersV2',users); }
+function activeUser(){ return users.find(u=>u.email===current); }
+function showCanvas(id){ bootstrap.Offcanvas.getOrCreateInstance(get(id)).show(); }
+function openAccount(){ if(activeUser()) location.href='dashboard.html'; else showCanvas('offcanvasNavbar'); }
+function signOut(){ localStorage.removeItem('rpSessionV2'); location.href='index.html'; }
+function sessionUI(){ const u=activeUser(); get('loginPanel').classList.toggle('d-none',!!u);get('sessionPanel').classList.toggle('d-none',!u);get('sessionName').textContent=u?'Olá, '+u.name:''; }
+function credentials(){return {email:get('emailLogin').value.trim().toLowerCase(),senha:get('senhaLogin').value};}
+function validDemo(c){return /^jogador[0-9]{1,6}@example\.com$/.test(c.email)&&c.senha==='123456';}
+function initializeLogin(event){event.preventDefault();if(!ready)return message('loginMessage','Aguarde o carregamento dos dados.',true);const c=credentials();if(!validDemo(c))return message('loginMessage','Use somente um e-mail jogadorN@example.com e a senha 123456.',true);const u=users.find(u=>u.email===c.email&&u.senha===c.senha);if(!u)return message('loginMessage','Conta de teste não encontrada.',true);current=u.email;save('rpSessionV2',current);location.href='dashboard.html';}
+function registerUser(){if(!ready)return message('loginMessage','Dados ainda não carregados.',true);const c=credentials();if(!validDemo(c))return message('loginMessage','Use jogador99@example.com (ou outro número) e a senha 123456.',true);if(users.some(u=>u.email===c.email))return message('loginMessage','Essa conta já existe. Entre com ela.',true);const u={id:Date.now(),name:'Jogador '+c.email.match(/\d+/)[0],...c,saldo:0,pontos:0,extrato:[]};users.push(u);persist();current=u.email;save('rpSessionV2',current);location.href='dashboard.html';}
+function cartLines(){return products.filter(p=>Number.isInteger(cart[p.id])&&cart[p.id]>0).map(p=>({...p,qty:cart[p.id]}));}
+function addToCart(id){if(!ready)return;const p=products.find(p=>p.id===id);if(!p)return;cart[id]=Math.min(99,(cart[id]||0)+1);save('rpCartV2',cart);renderCart();message('cartMessage','Pacote adicionado ao carrinho.');showCanvas('cartCanvas');}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];else cart[id]=Math.min(99,cart[id]);save('rpCartV2',cart);renderCart();message('cartMessage','');}
+function renderCart(){const lines=cartLines();get('cartCount').textContent=lines.reduce((s,p)=>s+p.qty,0);get('cartItems').innerHTML=lines.length?lines.map(p=>`<div class="d-flex gap-3 align-items-center border-bottom py-3"><img src="assets/quadro${p.id}.svg" width="78" alt="" class="rounded"><div class="flex-grow-1"><strong>${number(p.robux)} Robux</strong><div class="small text-secondary">${money(p.price*p.qty)}</div><div class="btn-group btn-group-sm mt-2"><button class="btn btn-outline-secondary" onclick="changeQty(${p.id},-1)" aria-label="Diminuir quantidade">−</button><span class="btn btn-outline-secondary disabled">${p.qty}</span><button class="btn btn-outline-secondary" onclick="changeQty(${p.id},1)" aria-label="Aumentar quantidade">+</button></div></div></div>`).join(''):'<p class="text-secondary">Seu carrinho está vazio.</p>';get('cartTotal').textContent=money(lines.reduce((s,p)=>s+p.price*p.qty,0));get('checkoutButton').disabled=!lines.length;}
+function checkout(){const lines=cartLines();if(!lines.length)return;const u=activeUser();if(!u){message('cartMessage','Entre com uma conta de demonstração antes de simular a compra.',true);bootstrap.Offcanvas.getOrCreateInstance(get('cartCanvas')).hide();get('cartCanvas').addEventListener('hidden.bs.offcanvas',()=>showCanvas('offcanvasNavbar'),{once:true});return;}const robux=lines.reduce((s,p)=>s+p.robux*p.qty,0),points=lines.reduce((s,p)=>s+p.points*p.qty,0),total=lines.reduce((s,p)=>s+Math.round(p.price*100)*p.qty,0)/100;u.saldo+=robux;u.pontos+=points;u.extrato.unshift({type:'purchase',data:new Date().toLocaleDateString('pt-BR'),descricao:lines.map(p=>`${p.qty} × ${number(p.robux)} Robux`).join(' + '),robux,pontos:points,valor:total});persist();cart={};save('rpCartV2',cart);renderCart();location.href='dashboard.html';}
+function redeem(){const u=activeUser();if(!u||u.pontos<100)return message('redeemMessage','Você precisa de 100 pontos de teste.',true);u.pontos-=100;u.saldo+=50;u.extrato.unshift({type:'redeem',data:new Date().toLocaleDateString('pt-BR'),descricao:'Resgate de 100 pontos',robux:50,pontos:-100,valor:0});persist();storageUsersInfo();message('redeemMessage','Resgate registrado com sucesso.');}
+function storageUsersInfo(){if(!get('login-extrato'))return;const u=activeUser();if(!u){location.replace('index.html');return;}get('login-name').textContent='Olá, '+u.name;get('login-email').textContent=u.email;get('balance').textContent=number(u.saldo);get('points').textContent=number(u.pontos);get('orders').textContent=u.extrato.filter(x=>x.type==='purchase').length;get('redeemButton').disabled=u.pontos<100;const filter=get('historyFilter').value;const rows=u.extrato.filter(x=>filter==='all'||x.type===filter);get('login-extrato').replaceChildren();if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Nenhuma movimentação registrada.';td.className='text-secondary';tr.append(td);get('login-extrato').append(tr);}for(const x of rows){const tr=document.createElement('tr');for(const v of [x.data,x.descricao,'+'+number(x.robux),(x.pontos>0?'+':'')+number(x.pontos),money(x.valor)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}get('login-extrato').append(tr);}}
+function filterProducts(){const grid=get('productGrid');if(!grid)return;const search=get('search').value.trim().toLowerCase().replace(/[.\s]/g,'');const mode=get('sort').value;const cards=[...grid.children];cards.sort((a,b)=>{const p=products.find(p=>p.id===Number(a.dataset.id)),q=products.find(p=>p.id===Number(b.dataset.id));return mode==='low'?p.price-q.price:mode==='high'?q.price-p.price:p.id-q.id;});let visible=0;for(const card of cards){const text=(card.dataset.name+' '+card.textContent).toLowerCase().replace(/[.\s]/g,'');const match=text.includes(search);card.classList.toggle('d-none',!match);if(match)visible++;grid.append(card);}get('noProducts').classList.toggle('d-none',visible!==0);}
+async function start(){get('loginForm').addEventListener('submit',initializeLogin);try{const responses=await Promise.all([fetch('engine/users.json'),fetch('engine/products.json')]);if(responses.some(r=>!r.ok))throw Error('Falha ao carregar arquivos');const [base,items]=await Promise.all(responses.map(r=>r.json()));products=items;users=read('rpUsersV2',base);ready=true;sessionUI();renderCart();storageUsersInfo();if(get('search')){get('search').addEventListener('input',filterProducts);get('sort').addEventListener('change',filterProducts);}if(get('historyFilter'))get('historyFilter').addEventListener('change',storageUsersInfo);}catch(error){console.error(error);message('loginMessage','Abra o projeto usando Live Server.',true);message('cartMessage','Não foi possível carregar os dados. Abra pelo Live Server.',true);get('checkoutButton').disabled=true;}}
+start();

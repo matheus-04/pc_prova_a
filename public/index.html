@@ -1,541 +1,576 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="pt-BR">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="./bootstrap/styles_complement.css">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>
+        Loja de Robux | RobuxPay
+    </title>
+    <link href="assets/logo.svg" rel="icon" />
+    <link href="bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="bootstrap/styles_complement.css" rel="stylesheet" />
 </head>
 
 <body>
     <header>
         <section name="barra-navegacao">
-            <nav class="navbar navbar-dark bg-dark fixed-top">
-                <div class="container">
-                    <a class="navbar-brand" href="#">
-                        <img src="./assets/logo_claro.png" alt="Logo Marca" width="45px" height="45px">
+            <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+                <div class="container gap-3">
+                    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                        <img alt="" height="38" src="assets/logo.svg" width="38" />
+                        Robux
+                        <span class="text-success">
+                            Pay
+                        </span>
                     </a>
-                    <div class="img-responsive">
-                        <img src="./assets/letreiro-claro.png" alt="Letreiro Marca" width="30%">
+                    <div class="d-none d-lg-flex gap-3 me-auto">
+                        <a class="nav-link" href="index.html#pacotes">
+                            Pacotes
+                        </a>
+                        <a class="nav-link" href="index.html#vantagens">
+                            Vantagens
+                        </a>
+                        <a class="nav-link" href="index.html#sobre">
+                            Como funciona
+                        </a>
                     </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-instagram text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-youtube text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-facebook text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-tiktok text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-twitter text-white"></i></h4>
-                    </div>
-                    <div class="dropdown">
-                        <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            <i class="bi bi-piggy-bank-fill"></i>
-                            Sua Reserva
+                    <div class="ms-auto d-flex gap-2">
+                        <button class="btn btn-outline-light" data-bs-target="#cartCanvas" data-bs-toggle="offcanvas">
+                            Carrinho
+                            <span class="badge text-bg-success" id="cartCount">
+                                0
+                            </span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item active" href="#">Saldo da Conta</a></li>
-                            <li><a class="dropdown-item" href="#">Transações</a></li>
-                            <li><a class="dropdown-item" href="#">CashBack</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#">Sair do Perfil</a></li>
-                        </ul>
-                    </div>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
-                        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
-                        aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNavbar"
-                        aria-labelledby="offcanvasNavbarLabel">
-                        <div class="offcanvas-header">
-                            <img src="./assets/letreiro-claro.png" alt="Marca Digital" width="100%">
-                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
-                                aria-label="Close"></button>
-                        </div>
-                        <div class="offcanvas-body">
-                            <hr>
-                            <div>
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text" id="inputGroup-sizing-default">Email</span>
-                                    <input type="email" class="form-control" aria-label="Sizing example input"
-                                        aria-describedby="inputGroup-sizing-default" id="emailLogin">
-                                </div>
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text" id="inputGroup-sizing-default">Senha</span>
-                                    <input type="password" class="form-control" aria-label="Sizing example input"
-                                        aria-describedby="inputGroup-sizing-default" id="senhaLogin">
-                                </div>
-                                <div class="d-grid gap-2">
-                                    <button class="btn btn-success" type="button" onclick="initializeLogin()">Login</button>
-                                    <button class="btn btn-outline-success" type="button">Cadastrar</button>
-                                </div>
-                            </div>
-                        </div>
+                        <button class="btn btn-success" id="accountButton" onclick="openAccount()">
+                            Minha conta
+                        </button>
+                        <button aria-label="Abrir menu" class="navbar-toggler" data-bs-target="#offcanvasNavbar"
+                            data-bs-toggle="offcanvas" type="button">
+                            <span class="navbar-toggler-icon">
+                            </span>
+                        </button>
                     </div>
                 </div>
             </nav>
         </section>
     </header>
+    <div class="demo-strip text-center py-2 px-3 small">
+        Projeto escolar independente • valores fictícios • sem pagamentos ou Robux reais
+    </div>
+    <div aria-labelledby="menuTitle" class="offcanvas offcanvas-end" id="offcanvasNavbar" tabindex="-1">
+        <div class="offcanvas-header">
+            <h5 id="menuTitle">
+                Minha conta
+            </h5>
+            <button aria-label="Fechar" class="btn-close" data-bs-dismiss="offcanvas">
+            </button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-grid gap-2 mb-4">
+                <a class="btn btn-outline-secondary" href="index.html#pacotes">
+                    Ver pacotes
+                </a>
+                <a class="btn btn-outline-secondary" href="index.html#vantagens">
+                    Vantagens
+                </a>
+            </div>
+            <div id="loginPanel">
+                <p class="small text-secondary">
+                    Use apenas a conta de teste: jogador1@example.com / 123456. Não use credenciais do Roblox.
+                </p>
+                <form id="loginForm">
+                    <label class="form-label" for="emailLogin">
+                        E-mail de demonstração
+                    </label>
+                    <input class="form-control mb-3" id="emailLogin" placeholder="jogador1@example.com" required=""
+                        type="email" />
+                    <label class="form-label" for="senhaLogin">
+                        Senha de demonstração
+                    </label>
+                    <input autocomplete="off" class="form-control mb-3" id="senhaLogin" placeholder="123456" required=""
+                        type="password" />
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" type="submit">
+                            Entrar
+                        </button>
+                        <button class="btn btn-outline-success" onclick="registerUser()" type="button">
+                            Cadastrar conta de teste
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="d-none" id="sessionPanel">
+                <p id="sessionName">
+                </p>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-success" href="dashboard.html">
+                        Abrir painel
+                    </a>
+                    <button class="btn btn-outline-light" onclick="signOut()">
+                        Sair
+                    </button>
+                </div>
+            </div>
+            <p class="small mt-3" id="loginMessage" role="status">
+            </p>
+        </div>
+    </div>
+    <div aria-labelledby="cartTitle" class="offcanvas offcanvas-end" id="cartCanvas" tabindex="-1">
+        <div class="offcanvas-header">
+            <h5 id="cartTitle">
+                Seu carrinho
+            </h5>
+            <button aria-label="Fechar" class="btn-close" data-bs-dismiss="offcanvas">
+            </button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItems">
+            </div>
+            <hr />
+            <p class="d-flex justify-content-between">
+                Total fictício
+                <strong id="cartTotal">
+                    R$ 0,00
+                </strong>
+            </p>
+            <button class="btn btn-success w-100" id="checkoutButton" onclick="checkout()">
+                Simular compra
+            </button>
+            <p class="small text-secondary mt-3">
+                Nenhum pagamento será solicitado.
+            </p>
+            <p class="small" id="cartMessage" role="status">
+            </p>
+        </div>
+    </div>
     <main>
-        <section name="slide-show">
-            <div class="container" style="margin-top: 100px;">
-                <div id="carouselExampleIndicators" class="carousel slide">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
-                            class="active" aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
-                            aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
-                            aria-label="Slide 3"></button>
+        <section class="container mt-4" name="slide-show">
+            <div class="carousel slide overflow-hidden rounded-4" data-bs-ride="carousel"
+                id="carouselExampleIndicators">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="hero row g-0 align-items-center">
+                            <div class="col-md-6 p-4 p-lg-5">
+                                <p class="eyebrow">
+                                    LOJA DEMONSTRATIVA
+                                </p>
+                                <h1 class="display-5 fw-bold">
+                                    Seu próximo mundo começa aqui.
+                                </h1>
+                                <p class="text-secondary fs-5">
+                                    Explore pacotes de Robux fictícios e descubra como funciona nosso sistema de pontos.
+                                </p>
+                                <a class="btn btn-success btn-lg" href="#pacotes">
+                                    Ver pacotes
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <img alt="Ilustração de mundo de blocos e créditos virtuais" class="w-100 hero-art"
+                                    src="assets/banner1.svg" />
+                            </div>
+                        </div>
                     </div>
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <img src="./assets/banner1.png" class="d-block w-100" alt="Promoção Banner 1">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="./assets/banner2.png" class="d-block w-100" alt="Promoção Banner 2">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="./assets/banner3.png" class="d-block w-100" alt="Promoção Banner 3">
+                    <div class="carousel-item">
+                        <div class="hero row g-0 align-items-center">
+                            <div class="col-md-6 p-4 p-lg-5">
+                                <p class="eyebrow">
+                                    PROGRAMA DE FIDELIDADE
+                                </p>
+                                <h1 class="display-5 fw-bold">
+                                    Cada compra conta.
+                                </h1>
+                                <p class="text-secondary fs-5">
+                                    Simule pedidos e acumule pontos em sua conta de demonstração.
+                                </p>
+                                <a class="btn btn-success btn-lg" href="#vantagens">
+                                    Conhecer vantagens
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <img alt="Ilustração de mundo de blocos e créditos virtuais" class="w-100 hero-art"
+                                    src="assets/banner2.svg" />
+                            </div>
                         </div>
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Anterior</span>
+                    <div class="carousel-item">
+                        <div class="hero row g-0 align-items-center">
+                            <div class="col-md-6 p-4 p-lg-5">
+                                <p class="eyebrow">
+                                    SUA ÁREA DE JOGADOR
+                                </p>
+                                <h1 class="display-5 fw-bold">
+                                    Tudo em um só lugar.
+                                </h1>
+                                <p class="text-secondary fs-5">
+                                    Confira seu saldo virtual, seus pedidos e seu histórico.
+                                </p>
+                                <a class="btn btn-success btn-lg" href="#sobre">
+                                    Como funciona
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <img alt="Ilustração de mundo de blocos e créditos virtuais" class="w-100 hero-art"
+                                    src="assets/banner3.svg" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators position-static m-0 py-2 bg-dark">
+                    <button aria-label="Slide 1" class="active" data-bs-slide-to="0"
+                        data-bs-target="#carouselExampleIndicators" type="button">
                     </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Próximo</span>
+                    <button aria-label="Slide 2" class="" data-bs-slide-to="1"
+                        data-bs-target="#carouselExampleIndicators" type="button">
+                    </button>
+                    <button aria-label="Slide 3" class="" data-bs-slide-to="2"
+                        data-bs-target="#carouselExampleIndicators" type="button">
                     </button>
                 </div>
             </div>
         </section>
-        <section name="card-produtos">
-            <div class="container" style="margin-top: 20px;">
-                <div class="row row-cols-1 row-cols-md-3 g-4">
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro1.png" class="card-img-top" alt="Promoção 1">
-                            <div class="card-body">
-                                <h5 class="card-title">Planeje Hoje, Colha Amanhã: O Poder dos Juros</h5>
-                                <p class="card-text">
-                                    Começar a investir cedo é o segredo para construir um futuro financeiro sólido. Com
-                                    o
-                                    GoodPay, você pode criar um plano de investimento proporcional aos seus objetivos de
-                                    longo prazo. O tempo é seu maior aliado quando se trata de juros compostos; cada
-                                    pequeno
-                                    valor economizado e investido de forma consistente cresce exponencialmente ao longo
-                                    das
-                                    décadas. Visualize seus sonhos se tornando realidade: uma aposentadoria tranquila, a
-                                    compra de um imóvel ou a educação dos filhos. A chave principal é a disciplina de
-                                    poupar
-                                    regularmente.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 de setembro de 2026</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro2.png" class="card-img-top" alt="Promoção 2">
-                            <div class="card-body">
-                                <h5 class="card-title">Economia Inteligente: Transforme Pequenas Atitudes</h5>
-                                <p class="card-text">
-                                    Economizar dinheiro não significa privação, mas sim escolhas conscientes. Analise
-                                    seus
-                                    hábitos de consumo diários e identifique oportunidades para cortar gastos
-                                    desnecessários. Peça descontos, compare preços e evite compras por impulso. O
-                                    GoodPay
-                                    oferece ferramentas para rastrear suas despesas e criar orçamentos personalizados,
-                                    ajudando você a visualizar para onde seu dinheiro está indo. Cada real poupado com
-                                    inteligência pode ser direcionado para uma reserva de emergência ou para um fundo de
-                                    investimento focado no seu longo prazo.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 de setembro de 2026</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro3.png" class="card-img-top" alt="Promoção 3">
-                            <div class="card-body">
-                                <h5 class="card-title">Diversifique para Crescer: Proteja seu Patrimônio</h5>
-                                <p class="card-text">
-                                    Para investidores experientes ou iniciantes, a diversificação é fundamental para
-                                    gerenciar riscos. Ao distribuir seu capital entre diferentes classes de ativos, como
-                                    ações, renda fixa e fundos imobiliários, você reduz a exposição à volatilidade de um
-                                    único mercado. O GoodPay ajuda a analisar seu portfólio de forma proporcional e
-                                    identificar oportunidades alinhadas ao seu perfil de risco. Entenda como cada ativo
-                                    se
-                                    comporta em diferentes cenários econômicos e rebalanceie sua carteira periodicamente
-                                    para garantir e proteger seus lucros reais.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 setembro 2026</small>
-                            </div>
-                        </div>
-                    </div>
+        <section class="container mt-5" id="pacotes" name="card-produtos">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+                <div>
+                    <p class="eyebrow mb-1">
+                        CATÁLOGO
+                    </p>
+                    <h2 class="fw-bold mb-1">
+                        Escolha seu pacote
+                    </h2>
+                    <p class="text-secondary mb-0">
+                        Preços e quantidades apenas para demonstração.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <input aria-label="Buscar pacote" class="form-control catalog-input" id="search"
+                        placeholder="Buscar pacote" type="search" />
+                    <select aria-label="Ordenar produtos" class="form-select catalog-input" id="sort">
+                        <option value="default">
+                            Ordem padrão
+                        </option>
+                        <option value="low">
+                            Menor preço
+                        </option>
+                        <option value="high">
+                            Maior preço
+                        </option>
+                    </select>
                 </div>
             </div>
-            <div class="container" style="margin-top: 20px;">
-                <div class="row row-cols-1 row-cols-md-3 g-4">
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro4.png" class="card-img-top" alt="Promoção 4">
-                            <div class="card-body">
-                                <h5 class="card-title">Diversifique para Crescer: Proteja seu Patrimônio</h5>
-                                <p class="card-text">
-                                    Para investidores experientes ou iniciantes, a diversificação é fundamental para
-                                    gerenciar riscos. Ao distribuir seu capital entre diferentes classes de ativos, como
-                                    ações, renda fixa e fundos imobiliários, você reduz a exposição à volatilidade de um
-                                    único mercado. O GoodPay ajuda a analisar seu portfólio de forma proporcional e
-                                    identificar oportunidades alinhadas ao seu perfil de risco. Entenda como cada ativo
-                                    se comporta em diferentes cenários econômicos e rebalanceie sua carteira
-                                    periodicamente para garantir e proteger seus lucros reais.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 de setembro de 2026</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro5.png" class="card-img-top" alt="Promoção 2">
-                            <div class="card-body">
-                                <h5 class="card-title">Segurança Financeira: Estabeleça sua Reserva Base</h5>
-                                <p class="card-text">
-                                    A base de uma vida financeira saudável é uma reserva de emergência robusta,
-                                    equivalente a pelo menos três a seis meses de suas despesas essenciais. Este fundo
-                                    serve como proteção contra imprevistos, como desemprego, despesas médicas ou reparos
-                                    urgentes. O GoodPay oferece recursos para ajudá-lo a automatizar suas economias e
-                                    atingir essa meta de forma progressiva. Ter essa segurança permite que você navegue
-                                    por momentos difíceis com menos estresse e continue focando em seus objetivos de
-                                    longo prazo com muito mais paz de espírito e foco.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 de setembro de 2026</small>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="productGrid">
+                <div class="col product" data-id="1" data-name="starter 400">
+                    <article class="card h-100 product-card">
+                        <img alt="Ilustração do pacote Starter" class="card-img-top" src="assets/quadro1.svg" />
+                        <div class="card-body">
+                            <span class="eyebrow">
+                                PACOTE STARTER
+                            </span>
+                            <h3 class="h4 mt-2 fw-bold">
+                                400 Robux
+                            </h3>
+                            <p class="text-secondary small">
+                                Para testar o catálogo e a primeira compra.
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-4 fw-bold">
+                                    R$ 24,90
+                                </span>
+                                <span class="badge rounded-pill text-bg-dark border">
+                                    +24 pts
+                                </span>
                             </div>
                         </div>
-                    </div>
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro6.png" class="card-img-top" alt="Promoção 3">
-                            <div class="card-body">
-                                <h5 class="card-title">Compras Descomplicadas e Sem Sustos</h5>
-                                <p class="card-text">
-                                    Ir às compras deve ser um momento de satisfação, não de ansiedade na hora de passar
-                                    o cartão. O GoodPay ajuda você a manter o controle absoluto dos seus limites e saldo
-                                    disponível em tempo real. Planeje suas idas ao shopping ou ao supermercado com um
-                                    teto de gastos já definido no aplicativo, evitando surpresas indesejadas no final do
-                                    mês. Compre aquela roupa nova, invista em bons produtos e aproveite ofertas sabendo
-                                    que tudo se encaixa perfeitamente no seu planejamento financeiro. Compre com
-                                    confiança, segurança e muita responsabilidade.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 setembro 2026</small>
+                        <div class="card-footer border-0 bg-transparent pt-0">
+                            <button class="btn btn-success w-100" onclick="addToCart(1)">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product" data-id="2" data-name="explorer 800">
+                    <article class="card h-100 product-card">
+                        <img alt="Ilustração do pacote Explorer" class="card-img-top" src="assets/quadro2.svg" />
+                        <div class="card-body">
+                            <span class="eyebrow">
+                                PACOTE EXPLORER
+                            </span>
+                            <h3 class="h4 mt-2 fw-bold">
+                                800 Robux
+                            </h3>
+                            <p class="text-secondary small">
+                                Um pacote intermediário para novas aventuras.
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-4 fw-bold">
+                                    R$ 49,90
+                                </span>
+                                <span class="badge rounded-pill text-bg-dark border">
+                                    +49 pts
+                                </span>
                             </div>
                         </div>
-                    </div>
+                        <div class="card-footer border-0 bg-transparent pt-0">
+                            <button class="btn btn-success w-100" onclick="addToCart(2)">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product" data-id="3" data-name="adventure 1700">
+                    <article class="card h-100 product-card">
+                        <img alt="Ilustração do pacote Adventure" class="card-img-top" src="assets/quadro3.svg" />
+                        <div class="card-body">
+                            <span class="eyebrow">
+                                PACOTE ADVENTURE
+                            </span>
+                            <h3 class="h4 mt-2 fw-bold">
+                                1.700 Robux
+                            </h3>
+                            <p class="text-secondary small">
+                                Mais créditos virtuais para explorar a loja.
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-4 fw-bold">
+                                    R$ 99,90
+                                </span>
+                                <span class="badge rounded-pill text-bg-dark border">
+                                    +99 pts
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer border-0 bg-transparent pt-0">
+                            <button class="btn btn-success w-100" onclick="addToCart(3)">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product" data-id="4" data-name="treasure 4500">
+                    <article class="card h-100 product-card">
+                        <img alt="Ilustração do pacote Treasure" class="card-img-top" src="assets/quadro4.svg" />
+                        <div class="card-body">
+                            <span class="eyebrow">
+                                PACOTE TREASURE
+                            </span>
+                            <h3 class="h4 mt-2 fw-bold">
+                                4.500 Robux
+                            </h3>
+                            <p class="text-secondary small">
+                                Uma coleção maior, com pontos de fidelidade.
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-4 fw-bold">
+                                    R$ 249,90
+                                </span>
+                                <span class="badge rounded-pill text-bg-dark border">
+                                    +249 pts
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer border-0 bg-transparent pt-0">
+                            <button class="btn btn-success w-100" onclick="addToCart(4)">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product" data-id="5" data-name="creator 10000">
+                    <article class="card h-100 product-card">
+                        <img alt="Ilustração do pacote Creator" class="card-img-top" src="assets/quadro5.svg" />
+                        <div class="card-body">
+                            <span class="eyebrow">
+                                PACOTE CREATOR
+                            </span>
+                            <h3 class="h4 mt-2 fw-bold">
+                                10.000 Robux
+                            </h3>
+                            <p class="text-secondary small">
+                                Pacote avançado da nossa loja fictícia.
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-4 fw-bold">
+                                    R$ 499,90
+                                </span>
+                                <span class="badge rounded-pill text-bg-dark border">
+                                    +499 pts
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer border-0 bg-transparent pt-0">
+                            <button class="btn btn-success w-100" onclick="addToCart(5)">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </article>
+                </div>
+                <div class="col product" data-id="6" data-name="ultimate 22000">
+                    <article class="card h-100 product-card">
+                        <img alt="Ilustração do pacote Ultimate" class="card-img-top" src="assets/quadro6.svg" />
+                        <div class="card-body">
+                            <span class="eyebrow">
+                                PACOTE ULTIMATE
+                            </span>
+                            <h3 class="h4 mt-2 fw-bold">
+                                22.000 Robux
+                            </h3>
+                            <p class="text-secondary small">
+                                O maior pacote do catálogo demonstrativo.
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fs-4 fw-bold">
+                                    R$ 999,90
+                                </span>
+                                <span class="badge rounded-pill text-bg-dark border">
+                                    +999 pts
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer border-0 bg-transparent pt-0">
+                            <button class="btn btn-success w-100" onclick="addToCart(6)">
+                                Adicionar ao carrinho
+                            </button>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <div class="container" style="margin-top: 20px;">
-                <div class="row row-cols-1 row-cols-md-3 g-4">
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro7.png" class="card-img-top" alt="Promoção 4">
-                            <div class="card-body">
-                                <h5 class="card-title">Liberdade para Viver, Controle para Gastar</h5>
-                                <p class="card-text">
-                                    A tão sonhada liberdade financeira começa com atitudes responsáveis no presente. O
-                                    GoodPay foi desenhado para quem deseja aproveitar a vida ao máximo, seja pegando a
-                                    estrada ou curtindo a cidade, sem perder as rédeas do próprio dinheiro. Nossa
-                                    plataforma ensina que estabelecer limites não é uma restrição, mas sim a garantia de
-                                    que você terá recursos para fazer o que ama continuamente. Gaste de forma
-                                    consciente, alinhe seus desejos às suas possibilidades e descubra como o equilíbrio
-                                    é a chave para uma vida longa e repleta de realizações.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 de setembro de 2026</small>
-                            </div>
+            <p class="d-none text-secondary mt-3" id="noProducts">
+                Nenhum pacote encontrado.
+            </p>
+        </section>
+        <section class="container mt-5" id="vantagens">
+            <p class="eyebrow mb-1">
+                MAIS QUE UMA LOJA
+            </p>
+            <h2 class="fw-bold mb-3">
+                Vantagens RobuxPay
+            </h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <article class="card h-100">
+                        <img alt="Pontos de fidelidade" class="card-img-top" src="assets/quadro7.svg" />
+                        <div class="card-body">
+                            <h3 class="h5">
+                                Pontos de fidelidade
+                            </h3>
+                            <p class="text-secondary mb-0">
+                                Cada R$ 1 inteiro por pacote simulado gera 1 ponto de teste.
+                            </p>
                         </div>
-                    </div>
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro8.png" class="card-img-top" alt="Promoção 2">
-                            <div class="card-body">
-                                <h5 class="card-title">Gaste em Experiências, Não em Dívidas</h5>
-                                <p class="card-text">
-                                    O bem-estar verdadeiro muitas vezes vem daquilo que vivemos, não apenas daquilo que
-                                    possuímos. Uma viagem de carro ao pôr do sol, um jantar diferente ou um show
-                                    inesquecível são memórias que duram para sempre. O GoodPay incentiva você a
-                                    priorizar investimentos nessas experiências ricas e transformadoras, fugindo da
-                                    armadilha do consumismo por impulso e das dívidas de cartão de crédito. Aprenda a
-                                    poupar com propósito e direcione seu capital para criar momentos valiosos,
-                                    garantindo um estilo de vida sustentável, feliz e totalmente no azul.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 de setembro de 2026</small>
-                            </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card h-100">
+                        <img alt="Histórico de pedidos" class="card-img-top" src="assets/quadro8.svg" />
+                        <div class="card-body">
+                            <h3 class="h5">
+                                Histórico de pedidos
+                            </h3>
+                            <p class="text-secondary mb-0">
+                                Veja suas movimentações e valores no painel do jogador.
+                            </p>
                         </div>
-                    </div>
-                    <div class="col">
-                        <div class="card h-100">
-                            <img src="./assets/quadro9.png" class="card-img-top" alt="Promoção 3">
-                            <div class="card-body">
-                                <h5 class="card-title">Equilíbrio Financeiro para a Vida Real</h5>
-                                <p class="card-text">
-                                    Na correria do dia a dia, equilibrar os pratos da vida pessoal, profissional e
-                                    financeira é um grande desafio. O aplicativo GoodPay surge como o assistente ideal
-                                    para a vida real, conectando você às melhores práticas de gestão do dinheiro na
-                                    palma da sua mão. Com recursos rápidos, interface amigável e dicas personalizadas,
-                                    ele simplifica o complexo mundo das finanças. Alcance a harmonia perfeita entre
-                                    poupar para o futuro e desfrutar do agora. Baixe o aplicativo, organize-se e veja
-                                    como é fácil e prático conquistar sua tão sonhada paz.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <small class="text-body-secondary">Atualizado em 24 setembro 2026</small>
-                            </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card h-100">
+                        <img alt="Compra de demonstração" class="card-img-top" src="assets/quadro9.svg" />
+                        <div class="card-body">
+                            <h3 class="h5">
+                                Compra de demonstração
+                            </h3>
+                            <p class="text-secondary mb-0">
+                                Não solicitamos pagamentos, senhas do Roblox ou informações reais.
+                            </p>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
-        <section name="card-sobrenos">
-            <div class="container bg-teal-100" style="margin-top:20px;">
-                <ul class="nav nav-tabs bg-light">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#infografico">Infográfico</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#historico">Histórico</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Equipe</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Contato</a>
-                    </li>
-                </ul>
-                <div class="card" style="width: 100%;" id="infografico">
-                    <div class="card mb-3" style="max-width: 100%;">
-                        <div class="row g-0">
-                            <div class="col-md-4">
-                                <img src="./assets/info-grafico.png" class="img-fluid rounded-start"
-                                    alt="Mecanica de Promoções" width="100%">
-                            </div>
-                            <div class="col-md-8">
-                                <div class="card-body">
-                                    <h5 class="card-title">Como funciona a Mecânica de Promoções</h5>
-                                    <p class="card-text">
-                                        No GoodPay, acreditamos que a educação financeira é a chave para o sucesso. Por
-                                        isso, oferecemos uma plataforma completa que combina aprendizado, planejamento e
-                                        execução. Nossos usuários têm acesso a conteúdos exclusivos, ferramentas de
-                                        gestão financeira e suporte personalizado para ajudá-los a alcançar seus
-                                        objetivos. Com o GoodPay, você pode aprender a investir, economizar e gastar de
-                                        forma inteligente, garantindo um futuro financeiro sólido e próspero.
-                                    </p>
-                                    <p class="card-text"><small class="text-body-secondary">Atualiazado em 25 de
-                                            setembro de 2026</small></p>
-                                </div>
-                            </div>
+        <section class="container mt-5" id="sobre" name="card-sobrenos">
+            <h2 class="fw-bold">
+                Como funciona
+            </h2>
+            <ul class="nav nav-tabs mt-3" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-target="#steps" data-bs-toggle="tab" type="button">
+                        Infográfico
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-target="#history" data-bs-toggle="tab" type="button">
+                        Pontos
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-target="#contact" data-bs-toggle="tab" type="button">
+                        Sobre
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content card card-body rounded-top-0 p-4">
+                <div class="tab-pane fade show active" id="steps">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <h3 class="h5 text-success">
+                                01. Escolha
+                            </h3>
+                            <p>
+                                Adicione um pacote ao carrinho.
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <h3 class="h5 text-success">
+                                02. Simule
+                            </h3>
+                            <p>
+                                Entre com uma conta de teste e confirme o pedido fictício.
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <h3 class="h5 text-success">
+                                03. Consulte
+                            </h3>
+                            <p>
+                                Veja os créditos virtuais e pontos no painel.
+                            </p>
                         </div>
                     </div>
                 </div>
-                <div class="card" style="width: 100%;" id="historico">
-                    <div class="card mb-3" style="max-width: 100%;">
-                        <div class="row g-0">
-                            <div class="col-md-4">
-                                <img src="./assets/posts.jpeg" class="img-fluid rounded-start"
-                                    alt="Mecanica de Promoções" width="100%">
-                            </div>
-                            <div class="col-md-8">
-                                <div class="card-body">
-                                    <h5 class="card-title">Como funciona a Mecânica de Promoções</h5>
-                                    <p class="card-text">
-                                        No GoodPay, acreditamos que a educação financeira é a chave para o sucesso. Por
-                                        isso, oferecemos uma plataforma completa que combina aprendizado, planejamento e
-                                        execução. Nossos usuários têm acesso a conteúdos exclusivos, ferramentas de
-                                        gestão financeira e suporte personalizado para ajudá-los a alcançar seus
-                                        objetivos. Com o GoodPay, você pode aprender a investir, economizar e gastar de
-                                        forma inteligente, garantindo um futuro financeiro sólido e próspero.
-                                    </p>
-                                    <p class="card-text"><small class="text-body-secondary">Atualiazado em 25 de
-                                            setembro de 2026</small></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="tab-pane fade" id="history">
+                    <p>
+                        O saldo de Robux fictícios e os pontos são registrados localmente. Consulte seu extrato na área
+                        Minha Conta.
+                    </p>
+                    <button class="btn btn-outline-success" onclick="openAccount()">
+                        Minha conta
+                    </button>
                 </div>
-                <div class="card" style="width: 100%;" id="equipe">
-                    <div class="container text-center">
-                        <div class="row row-cols-4">
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/amandys.jpeg" class="card-img-top" alt="Amanda Vassoleri"
-                                        width="640px" height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Amandys (Amanda Vassoleri)</h3>
-                                        <p class="card-text">Desenvolvedora de Software à mais de 2 anos,
-                                            focada em criar soluções inovadoras e eficientes. Sempre calada mas muito
-                                            eficiente, focada em criar soluções inovadoras e eficientes.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/Ana.jpeg" class="card-img-top" alt="Ana Padilha" width="640px"
-                                        height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Padilhão (Ana Padilha)</h3>
-                                        <p class="card-text">
-                                            Desendolvedora nervosa, mas muito eficiente, focada em criar soluções
-                                            inovadoras e eficientes. Cooperativa e sempre disposta a ajudar a equipe a
-                                            alcançar os objetivos do projeto.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/calebe.jpeg" class="card-img-top" alt="Ana Padilha" width="640px"
-                                        height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Calebe (Calebe Porfilio)</h3>
-                                        <p class="card-text">
-                                            Desenvolvedor tecnico, focado em criar soluções inovadoras e eficientes.
-                                            Sempre calado mas muito eficiente, focado em criar soluções inovadoras e
-                                            eficientes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/eduardo.jpeg" class="card-img-top" alt="Ana Padilha"
-                                        width="640px" height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Eduardo (Eduardo Pedroso)</h3>
-                                        <p class="card-text">
-                                            Fã do Corinthians, desenvolvedor técnico, focado em criar soluções
-                                            inovadoras e
-                                            eficientes. Sempre calado mas muito eficiente, focado em criar soluções
-                                            inovadoras e eficientes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/Gabs.jpeg" class="card-img-top" alt="Ana Padilha" width="640px"
-                                        height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Gabs (Gabriel Cunha)</h3>
-                                        <p class="card-text">
-                                            Sempre falante este dev é um cara fora de serie, focado em criar soluções
-                                            inovadoras e eficientes. Sempre calado mas muito eficiente, focado em criar
-                                            soluções inovadoras e eficientes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/bueno.jpeg" class="card-img-top" alt="Ana Padilha" width="640px"
-                                        height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Bueno (Eduardo Bueno)</h3>
-                                        <p class="card-text">
-                                            Amigo inseparavel do Gabs, desenvolvedor tecnico, focado em criar soluções
-                                            inovadoras e eficientes. Sempre falante mas muito eficiente, focado em criar
-                                            soluções inovadoras e eficientes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/Alao.jpeg" class="card-img-top" alt="Ana Padilha" width="640px"
-                                        height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Alão (Gabriel Alão)</h3>
-                                        <p class="card-text">
-                                            Amigo inseparavel do Eduardo, soluções inovadoras e
-                                            eficientes. Sempre calado na maioria das vezes mas muito eficiente, focado
-                                            em criar soluções
-                                            inovadoras e eficientes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/Thiery.jpeg" class="card-img-top" alt="Ana Padilha" width="640px"
-                                        height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Thierry (Thierry Henry)</h3>
-                                        <p class="card-text">
-                                            Fã do Palmeiras e vive ligado no futebol, desenvolvedor técnico, focado em
-                                            criar soluções inovadoras e eficientes. Sempre falante e besteira é com ele,
-                                            mas muito eficiente,focado em criar soluções inovadoras e eficientes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="card" style="width: 18rem;">
-                                    <img src="./assets/matheus.jpeg" class="card-img-top" alt="Ana Padilha"
-                                        width="640px" height="420px">
-                                    <div class="card-body">
-                                        <h3 class="card-title">Matheus (Matheus Cruz)</h3>
-                                        <p class="card-text">
-                                            Desenvolvedor técnico, focado em criar soluções inovadoras e eficientes.
-                                            Sempre calado mas muito eficiente, focado em criar soluções inovadoras e
-                                            eficientes. Piadista e adora trocadilhos sem muito nexo.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="tab-pane fade" id="contact">
+                    <p>
+                        Projeto escolar baseado no GoodPay. Não somos uma loja real ou uma plataforma oficial Roblox.
+                    </p>
                 </div>
             </div>
         </section>
     </main>
-    <footer>
-        <script src="./engine/index.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-            crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
-            integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-            crossorigin="anonymous"></script>
+    <footer class="border-top mt-5 py-4">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span class="fw-bold">
+                RobuxPay
+            </span>
+            <span class="text-secondary small">
+                Projeto educacional • Não afiliado à Roblox Corporation
+            </span>
+            <a class="small" href="index.html#sobre">
+                Sobre o projeto
+            </a>
+        </div>
     </footer>
+    <script src="bootstrap/bootstrap.bundle.min.js">
+    </script>
+    <script src="engine/index.js">
+    </script>
 </body>
 
 </html>

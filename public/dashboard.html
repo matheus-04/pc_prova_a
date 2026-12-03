@@ -1,110 +1,274 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="./bootstrap/styles_complement.css">
-</head>
-
-<body onload="storageUsersInfo()">
-    <header>
-        <section name="barra-navegacao">
-            <nav class="navbar navbar-dark bg-dark fixed-top">
-                <div class="container">
-                    <a class="navbar-brand" href="#">
-                        <img src="./assets/logo_claro.png" alt="Logo Marca" width="45px" height="45px">
-                    </a>
-                    <div class="img-responsive">
-                        <img src="./assets/letreiro-claro.png" alt="Letreiro Marca" width="30%">
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-instagram text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-youtube text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-facebook text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-tiktok text-white"></i></h4>
-                    </div>
-                    <div class="icon">
-                        <h4><i class="bi bi-twitter text-white"></i></h4>
-                    </div>
-                    <div class="dropdown">
-                        <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            <i class="bi bi-piggy-bank-fill"></i>
-                            Sua Reserva
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item active" href="#" id="saldo_conta">Saldo da Conta</a></li>
-                            <li><a class="dropdown-item" href="#" id="trans_conta">Transações</a></li>
-                            <li><a class="dropdown-item" href="#" id="cash_conta">CashBack</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#" id="sign_out">Sair do Perfil</a></li>
-                        </ul>
-                    </div>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
-                        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
-                        aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNavbar"
-                        aria-labelledby="offcanvasNavbarLabel">
-                        <div class="offcanvas-header">
-                            <img src="./assets/letreiro-claro.png" alt="Marca Digital" width="100%">
-                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
-                                aria-label="Close"></button>
-                        </div>
-                        <div class="offcanvas-body">
-                            <hr>
-                            <span id="login-menu"></span>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </section>
-    </header>
-    <main>
-        <div class="container" style="margin-top:120px;">
-            <div class="card mb-3" style="max-width: 100%;">
-                <div class="row g-0">
-                    <div class="col-md-4">
-                        <span id="login-img"></span>
-                    </div>
-                    <div class="col-md-8">
-                        <div class="card-body">
-                            <h5 class="card-title" id="login-name"></h5>
-                            <p class="card-text" id="login-email"></p>
-                            <p class="card-text"><small class="text-body-secondary" id="login-date"></small></p>
-                            <h6 class="font-monospace">Extrato Conta: <span id="conta"></span></h6>
-                            <span id="login-extrato">
-                                javascript
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-    <footer>
-        <script src="./engine/index.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-            crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
-            integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-            crossorigin="anonymous"></script>
-    </footer>
-</body>
-
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Painel do jogador | RobuxPay
+  </title>
+  <link href="assets/logo.svg" rel="icon"/>
+  <link href="bootstrap/bootstrap.min.css" rel="stylesheet"/>
+  <link href="bootstrap/styles_complement.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <section name="barra-navegacao">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+     <div class="container gap-3">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+       <img alt="" height="38" src="assets/logo.svg" width="38"/>
+       Robux
+       <span class="text-success">
+        Pay
+       </span>
+      </a>
+      <div class="d-none d-lg-flex gap-3 me-auto">
+       <a class="nav-link" href="index.html#pacotes">
+        Pacotes
+       </a>
+       <a class="nav-link" href="index.html#vantagens">
+        Vantagens
+       </a>
+       <a class="nav-link" href="index.html#sobre">
+        Como funciona
+       </a>
+      </div>
+      <div class="ms-auto d-flex gap-2">
+       <button class="btn btn-outline-light" data-bs-target="#cartCanvas" data-bs-toggle="offcanvas">
+        Carrinho
+        <span class="badge text-bg-success" id="cartCount">
+         0
+        </span>
+       </button>
+       <button class="btn btn-success" id="accountButton" onclick="openAccount()">
+        Minha conta
+       </button>
+       <button aria-label="Abrir menu" class="navbar-toggler" data-bs-target="#offcanvasNavbar" data-bs-toggle="offcanvas" type="button">
+        <span class="navbar-toggler-icon">
+        </span>
+       </button>
+      </div>
+     </div>
+    </nav>
+   </section>
+  </header>
+  <div class="demo-strip text-center py-2 px-3 small">
+   Projeto escolar independente • valores fictícios • sem pagamentos ou Robux reais
+  </div>
+  <div aria-labelledby="menuTitle" class="offcanvas offcanvas-end" id="offcanvasNavbar" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 id="menuTitle">
+     Minha conta
+    </h5>
+    <button aria-label="Fechar" class="btn-close" data-bs-dismiss="offcanvas">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <div class="d-grid gap-2 mb-4">
+     <a class="btn btn-outline-secondary" href="index.html#pacotes">
+      Ver pacotes
+     </a>
+     <a class="btn btn-outline-secondary" href="index.html#vantagens">
+      Vantagens
+     </a>
+    </div>
+    <div id="loginPanel">
+     <p class="small text-secondary">
+      Use apenas a conta de teste: jogador1@example.com / 123456. Não use credenciais do Roblox.
+     </p>
+     <form id="loginForm">
+      <label class="form-label" for="emailLogin">
+       E-mail de demonstração
+      </label>
+      <input class="form-control mb-3" id="emailLogin" placeholder="jogador1@example.com" required="" type="email"/>
+      <label class="form-label" for="senhaLogin">
+       Senha de demonstração
+      </label>
+      <input autocomplete="off" class="form-control mb-3" id="senhaLogin" placeholder="123456" required="" type="password"/>
+      <div class="d-grid gap-2">
+       <button class="btn btn-success" type="submit">
+        Entrar
+       </button>
+       <button class="btn btn-outline-success" onclick="registerUser()" type="button">
+        Cadastrar conta de teste
+       </button>
+      </div>
+     </form>
+    </div>
+    <div class="d-none" id="sessionPanel">
+     <p id="sessionName">
+     </p>
+     <div class="d-grid gap-2">
+      <a class="btn btn-success" href="dashboard.html">
+       Abrir painel
+      </a>
+      <button class="btn btn-outline-light" onclick="signOut()">
+       Sair
+      </button>
+     </div>
+    </div>
+    <p class="small mt-3" id="loginMessage" role="status">
+    </p>
+   </div>
+  </div>
+  <div aria-labelledby="cartTitle" class="offcanvas offcanvas-end" id="cartCanvas" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 id="cartTitle">
+     Seu carrinho
+    </h5>
+    <button aria-label="Fechar" class="btn-close" data-bs-dismiss="offcanvas">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <div id="cartItems">
+    </div>
+    <hr/>
+    <p class="d-flex justify-content-between">
+     Total fictício
+     <strong id="cartTotal">
+      R$ 0,00
+     </strong>
+    </p>
+    <button class="btn btn-success w-100" id="checkoutButton" onclick="checkout()">
+     Simular compra
+    </button>
+    <p class="small text-secondary mt-3">
+     Nenhum pagamento será solicitado.
+    </p>
+    <p class="small" id="cartMessage" role="status">
+    </p>
+   </div>
+  </div>
+  <main class="container mt-4">
+   <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+     <p class="eyebrow mb-1">
+      MINHA CONTA
+     </p>
+     <h1 class="fw-bold" id="login-name">
+      Painel do jogador
+     </h1>
+     <p class="text-secondary mb-0" id="login-email">
+     </p>
+    </div>
+    <div class="d-flex gap-2">
+     <a class="btn btn-success" href="index.html#pacotes">
+      Voltar à loja
+     </a>
+     <button class="btn btn-outline-light" onclick="signOut()">
+      Sair
+     </button>
+    </div>
+   </div>
+   <div class="row g-3 mb-4" id="conta">
+    <div class="col-md-4">
+     <div class="card card-body">
+      <span class="text-secondary">
+       Robux virtuais
+      </span>
+      <strong class="display-6 text-success" id="balance">
+       0
+      </strong>
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="card card-body">
+      <span class="text-secondary">
+       Pontos de fidelidade
+      </span>
+      <strong class="display-6" id="points">
+       0
+      </strong>
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="card card-body">
+      <span class="text-secondary">
+       Pedidos simulados
+      </span>
+      <strong class="display-6" id="orders">
+       0
+      </strong>
+     </div>
+    </div>
+   </div>
+   <section class="card mb-4">
+    <div class="card-body">
+     <h2 class="h5">
+      Resgate de pontos
+     </h2>
+     <p class="text-secondary">
+      Troque 100 pontos de demonstração por 50 Robux virtuais.
+     </p>
+     <button class="btn btn-outline-success" id="redeemButton" onclick="redeem()">
+      Resgatar 50 Robux virtuais
+     </button>
+     <p class="small mt-2 mb-0" id="redeemMessage" role="status">
+     </p>
+    </div>
+   </section>
+   <section class="card">
+    <div class="card-body">
+     <div class="d-flex justify-content-between flex-wrap align-items-center gap-2">
+      <h2 class="h5">
+       Extrato de movimentações
+      </h2>
+      <select aria-label="Filtrar extrato" class="form-select catalog-input" id="historyFilter">
+       <option value="all">
+        Todas as movimentações
+       </option>
+       <option value="purchase">
+        Compras
+       </option>
+       <option value="redeem">
+        Resgates
+       </option>
+      </select>
+     </div>
+     <div class="table-responsive mt-3">
+      <table class="table align-middle">
+       <thead>
+        <tr>
+         <th>
+          Data
+         </th>
+         <th>
+          Descrição
+         </th>
+         <th>
+          Robux
+         </th>
+         <th>
+          Pontos
+         </th>
+         <th>
+          Valor fictício
+         </th>
+        </tr>
+       </thead>
+       <tbody id="login-extrato">
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="border-top mt-5 py-4">
+   <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span class="fw-bold">
+     RobuxPay
+    </span>
+    <span class="text-secondary small">
+     Projeto educacional • Não afiliado à Roblox Corporation
+    </span>
+    <a class="small" href="index.html#sobre">
+     Sobre o projeto
+    </a>
+   </div>
+  </footer>
+  <script src="bootstrap/bootstrap.bundle.min.js">
+  </script>
+  <script src="engine/index.js">
+  </script>
+ </body>
 </html>

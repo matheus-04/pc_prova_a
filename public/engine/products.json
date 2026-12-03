@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "robux": 400,
+    "price": 24.9,
+    "name": "Starter",
+    "description": "Para testar o catálogo e a primeira compra.",
+    "points": 24
+  },
+  {
+    "id": 2,
+    "robux": 800,
+    "price": 49.9,
+    "name": "Explorer",
+    "description": "Um pacote intermediário para novas aventuras.",
+    "points": 49
+  },
+  {
+    "id": 3,
+    "robux": 1700,
+    "price": 99.9,
+    "name": "Adventure",
+    "description": "Mais créditos virtuais para explorar a loja.",
+    "points": 99
+  },
+  {
+    "id": 4,
+    "robux": 4500,
+    "price": 249.9,
+    "name": "Treasure",
+    "description": "Uma coleção maior, com pontos de fidelidade.",
+    "points": 249
+  },
+  {
+    "id": 5,
+    "robux": 10000,
+    "price": 499.9,
+    "name": "Creator",
+    "description": "Pacote avançado da nossa loja fictícia.",
+    "points": 499
+  },
+  {
+    "id": 6,
+    "robux": 22000,
+    "price": 999.9,
+    "name": "Ultimate",
+    "description": "O maior pacote do catálogo demonstrativo.",
+    "points": 999
+  }
+]

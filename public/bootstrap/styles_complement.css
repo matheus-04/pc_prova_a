@@ -1,4 +1,12 @@
-body{
-    background-image: url(../assets/fundo_gp_1.jpg);
-    background-size: cover;
-}
+/* Cores e complementos do Bootstrap */
+:root {--bs-body-bg:#10151f;--bs-body-color:#edf1f6;--bs-border-color:#303a49;--bs-success-rgb:90,230,164;--bs-secondary-color:#b0b9c8;--bs-link-color-rgb:103,231,171;--bs-link-hover-color-rgb:173,255,217;}
+body {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+header {background:#161d28;border-bottom:1px solid #303a49;} .navbar-brand {letter-spacing:-.7px;} .navbar-brand span {margin-left:-7px;}
+.nav-link {color:#c9d2df;} .nav-link:hover {color:#6ae8af;}
+.demo-strip {background:#1c332e;color:#b7f4d5;} .hero {background:#17232d;min-height:350px;} .hero-art {display:block;object-fit:cover;min-height:270px;}
+.eyebrow {font-size:.72rem;font-weight:750;letter-spacing:.14em;color:#73e9b0;}
+.card {--bs-card-bg:#1a2330;border-color:#303a49;overflow:hidden;} .card-img-top {aspect-ratio:720/380;object-fit:cover;} .product-card {transition:transform .18s,border-color .18s;} .product-card:hover {transform:translateY(-3px);border-color:#65dba3;}
+.btn-success {--bs-btn-color:#10291d;--bs-btn-bg:#62e4a6;--bs-btn-border-color:#62e4a6;--bs-btn-hover-color:#10291d;--bs-btn-hover-bg:#91f0be;--bs-btn-hover-border-color:#91f0be;--bs-btn-active-color:#10291d;--bs-btn-active-bg:#78e9b0;--bs-btn-disabled-color:#10291d;--bs-btn-disabled-bg:#62e4a6;--bs-btn-disabled-border-color:#62e4a6;font-weight:650;}
+.btn-outline-success {--bs-btn-color:#72e9b2;--bs-btn-border-color:#72e9b2;--bs-btn-hover-bg:#72e9b2;--bs-btn-hover-border-color:#72e9b2;--bs-btn-hover-color:#10291d;}
+.offcanvas {--bs-offcanvas-bg:#1a2330;} .catalog-input {width:auto;max-width:100%;} .carousel-indicators button {width:36px!important;} section[id] {scroll-margin-top:1rem;} .table {--bs-table-bg:transparent;} .nav-tabs .nav-link.active {color:#75e9b4;}
+@media(max-width:575px){.navbar .btn {font-size:.78rem;padding:.4rem .5rem;} .navbar-brand {font-size:1rem;} .navbar-brand img {width:30px;height:30px;} .hero-art {min-height:0;} .catalog-input {width:100%;} .display-5 {font-size:2.1rem;}}
